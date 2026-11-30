@@ -184,19 +184,21 @@
             }
         }
         #opciones-filtros-venta {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            
             align-items: start;
             gap: 24px;
             #contenedor-filtro-pago {
+                max-width: 100%;
                 label {
-                    display: block;
+                    display: Flex;
+                    padding-right: 100px;
                     margin-bottom: 8px;
                     color: var(--azul-pizarra);
                     font-size: 10px;
                     font-weight: bold;
                 }
                 #filtro-pago {
+                    
                     padding-bottom: 12px;
                     display: flex;
                     gap: 10px;
