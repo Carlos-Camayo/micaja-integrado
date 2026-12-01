@@ -2,37 +2,16 @@
     "use strict";
 
     const keys = {
-        clients: "screenVentas.clients.v1",
-        items: "screenVentas.items.v1",
-        sales: "screenVentas.sales.v1"
+        clients: "screenVentas.clients.v2",
+        items: "screenVentas.items.v2",
+        sales: "screenVentas.sales.v2"
     };
 
-    const seedClients = [
-        { id: "c-soluciones", type: "NIT", identification: "901.458.782-1", name: "Soluciones Andinas S.A.S.", legalName: "Soluciones Andinas S.A.S.", taxRegime: "Responsable de IVA", country: "Colombia", department: "Cundinamarca", city: "Bogotá", address: "Calle 93 # 14-26", phone: "+57 601 745 2890", email: "facturacion@solucionesandinas.co", legalRepresentative: "", representativePhone: "" },
-        { id: "c-roble", type: "NIT", identification: "830.109.452-8", name: "Distribuciones El Roble", legalName: "Distribuciones El Roble S.A.S.", taxRegime: "Responsable de IVA", country: "Colombia", department: "Antioquia", city: "Medellín", address: "Calle 30 # 65-18, Local 12", phone: "+57 604 322 4198", email: "administracion@elroble.co", legalRepresentative: "Jorge Iván Restrepo", representativePhone: "+57 315 620 1184" },
-        { id: "c-ruiz", type: "CC", identification: "52.741.930", name: "María Fernanda Ruiz", legalName: "", taxRegime: "No responsable de IVA", country: "Colombia", department: "Valle del Cauca", city: "Cali", address: "", phone: "+57 300 742 9135", email: "maria.ruiz@example.com", legalRepresentative: "", representativePhone: "" },
-        { id: "c-horizonte", type: "NIT", identification: "900.273.614-2", name: "Constructora Horizonte Ltda.", legalName: "Constructora Horizonte Ltda.", taxRegime: "Responsable de IVA", country: "Colombia", department: "Atlántico", city: "Barranquilla", address: "", phone: "+57 605 385 0472", email: "contacto@horizonte.co", legalRepresentative: "", representativePhone: "" },
-        { id: "c-norte", type: "NIT", identification: "860.552.381-7", name: "Comercializadora Norte", legalName: "", taxRegime: "Responsable de IVA", country: "Colombia", department: "Cundinamarca", city: "Bogotá", address: "", phone: "", email: "", legalRepresentative: "", representativePhone: "" },
-        { id: "c-mendez", type: "CC", identification: "79.418.225", name: "Carlos Eduardo Méndez", legalName: "", taxRegime: "No responsable de IVA", country: "Colombia", department: "Cundinamarca", city: "Bogotá", address: "", phone: "", email: "", legalRepresentative: "", representativePhone: "" }
-    ];
+    const seedClients = [];
 
-    const seedItems = [
-        { id: "i-pos", code: "POS-104", name: "Impresora térmica POS", description: "Impresora térmica de 80 mm con conexión USB y Ethernet.", type: "Producto", subaccount: "143505", cost: 495000, price: 680000, discount: 5, status: "Activo" },
-        { id: "i-lec", code: "LEC-220", name: "Lector de código de barras", description: "", type: "Producto", subaccount: "", cost: 190000, price: 315000, discount: 0, status: "Activo" },
-        { id: "i-install", code: "SER-015", name: "Instalación y configuración", description: "", type: "Servicio", subaccount: "", cost: 90000, price: 180000, discount: 0, status: "Activo" },
-        { id: "i-roll", code: "INS-080", name: "Rollo térmico 80 mm x 10", description: "", type: "Producto", subaccount: "", cost: 45000, price: 92000, discount: 0, status: "Inactivo" },
-        { id: "i-srv001", code: "SRV-001", name: "Asesoría contable mensual", description: "", type: "Servicio", subaccount: "", cost: 600000, price: 850000, discount: 0, status: "Activo" },
-        { id: "i-lic012", code: "LIC-012", name: "Licencia software administrativo", description: "", type: "Producto", subaccount: "", cost: 160000, price: 240000, discount: 0, status: "Activo" }
-    ];
+    const seedItems = [];
 
-    const seedSales = [
-        { id: "FV-001248", customerId: "c-soluciones", date: "2025-06-18", payment: "Contado", lines: [{ code: "SRV-001", name: "Asesoría contable mensual", quantity: 1, unitPrice: 850000 }, { code: "LIC-012", name: "Licencia software administrativo", quantity: 2, unitPrice: 240000 }] },
-        { id: "FV-001247", customerId: "c-roble", date: "2025-06-18", payment: "Crédito", lines: [{ code: "POS-104", name: "Impresora térmica POS", quantity: 3, unitPrice: 825000 }] },
-        { id: "FV-001246", customerId: "c-ruiz", date: "2025-06-17", payment: "Contado", lines: [{ code: "LEC-220", name: "Lector de código de barras", quantity: 1, unitPrice: 408403.3613445 }] },
-        { id: "FV-001245", customerId: "c-horizonte", date: "2025-06-17", payment: "Crédito", lines: [{ code: "POS-104", name: "Impresora térmica POS", quantity: 8, unitPrice: 918750 }] },
-        { id: "FV-001244", customerId: "c-norte", date: "2025-06-16", payment: "Contado", lines: [{ code: "SER-015", name: "Instalación y configuración", quantity: 7, unitPrice: 155906.352 }] },
-        { id: "FV-001243", customerId: "c-mendez", date: "2025-06-16", payment: "Contado", lines: [{ code: "LEC-220", name: "Lector de código de barras", quantity: 1, unitPrice: 300000 }] }
-    ];
+    const seedSales = [];
 
     function readCollection(collection, seed) {
         const saved = localStorage.getItem(keys[collection]);
@@ -112,6 +91,23 @@
     function showError(error) {
         console.error(error);
         window.alert(error.message || "Ocurrió un error al guardar o cargar la información.");
+    }
+
+    async function persistThroughMicroservice(resource, payload, method, id) {
+        const config = window.ScreenVentasConfig || {};
+        if (!config.apiBaseUrl) return null;
+        const baseUrl = String(config.apiBaseUrl).replace(/\/$/, "");
+        const path = config.endpoints && config.endpoints[resource];
+        if (!path) throw new Error("No hay configurado un endpoint para " + resource + ".");
+        const url = baseUrl + path + (id ? "/" + encodeURIComponent(id) : "");
+        const response = await fetch(url, {
+            method: method || "POST",
+            headers: Object.assign({ "Content-Type": "application/json" }, config.headers || {}),
+            body: payload == null ? undefined : JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error("El microservicio respondió con el estado " + response.status + ".");
+        const text = await response.text();
+        return text ? JSON.parse(text) : null;
     }
 
     function setText(element, value) {
@@ -226,6 +222,9 @@
                 '<div class="contenedor"><span>' + escapeHTML(client.phone || "Sin teléfono") + '</span>' + rightArrowSvg() + '</div>';
             list.appendChild(card);
         });
+        if (!clients.length) {
+            list.innerHTML = '<div class="estado-vacio contenedor" role="status"><strong>No hay clientes registrados</strong><p>No hay registros disponibles para mostrar.</p></div>';
+        }
         const count = document.querySelector("#encabezado-lista > div:first-child span");
         setText(count, clients.length + (clients.length === 1 ? " registro" : " registros"));
     }
@@ -266,6 +265,9 @@
             if (paymentBadge) paymentBadge.dataset.payment = sale.payment === "Crédito" ? "credito" : sale.payment === "Contado" ? "contado" : "";
             list.appendChild(card);
         });
+        if (!sales.length) {
+            list.innerHTML = '<div class="estado-vacio contenedor" role="status"><strong>No hay ventas registradas</strong><p>No hay registros disponibles para mostrar.</p></div>';
+        }
         setText(document.querySelector("#encabezado-listado > div:first-child p"), sales.length + " documentos encontrados");
         setText(document.querySelector("#encabezado-listado > div:last-child strong"), formatMoney(sales.reduce(function (sum, sale) { return sum + totals(sale).total; }, 0)));
     }
@@ -282,10 +284,24 @@
     }
 
     function renderClientDetail() {
+        if (!/detalle_cliente\.html/i.test(location.pathname)) return;
         const clientId = new URLSearchParams(location.search).get("cliente");
-        if (!clientId) return;
+        if (!clientId) {
+            setText(document.querySelector("#encabezado-pagina h2"), "No hay cliente seleccionado");
+            setText(document.querySelector("#encabezado-pagina p"), "No hay registros disponibles para mostrar.");
+            const actions = document.querySelector("#acciones-detalle-cliente");
+            if (actions) actions.hidden = true;
+            return;
+        }
         const client = repositories.clients.get(clientId);
-        if (!client) return showError(new Error("No se encontró el cliente solicitado."));
+        if (!client) {
+            setText(document.querySelector("#encabezado-pagina h2"), "No hay cliente registrado");
+            setText(document.querySelector("#encabezado-pagina p"), "No hay registros disponibles para mostrar.");
+            document.querySelectorAll("#identificacion dd, #ubicacion dd, #contacto dd").forEach(function (value) {
+                setText(value, "");
+            });
+            return;
+        }
         setText(document.querySelector("#encabezado-pagina h2"), client.name);
         setText(document.querySelector("#encabezado-pagina p"), clientType(client) + " · " + client.type + " " + client.identification);
         const values = labeledValues(document);
@@ -315,11 +331,19 @@
         }
         updateStatusControls();
         if (statusButton) statusButton.addEventListener("click", function () {
-            const updatedStatus = clientStatus(client) === "Activo" ? "Inactivo" : "Activo";
+            const currentStatus = clientStatus(client);
+            const updatedStatus = currentStatus === "Activo" ? "Inactivo" : "Activo";
+            const confirmed = window.confirm(currentStatus === "Activo"
+                ? "¿Confirmas que deseas inhabilitar este cliente?"
+                : "¿Confirmas que deseas activar este cliente?");
+            if (!confirmed) return;
             try {
-                repositories.clients.save(Object.assign({}, client, { status: updatedStatus }));
-                client.status = updatedStatus;
-                updateStatusControls();
+                const saved = persistThroughMicroservice("clients", { status: updatedStatus }, "PATCH", client.id);
+                Promise.resolve(saved).then(function () {
+                    repositories.clients.save(Object.assign({}, client, { status: updatedStatus }));
+                    client.status = updatedStatus;
+                    updateStatusControls();
+                }).catch(showError);
             } catch (error) { showError(error); }
         });
         const editButton = document.querySelector("#editar-cliente");
@@ -365,9 +389,21 @@
 
     function renderInvoice() {
         const invoiceId = new URLSearchParams(location.search).get("factura");
-        if (!invoiceId) return;
+        if (!invoiceId) {
+            setText(document.querySelector("#titulo-factura"), "Factura sin seleccionar");
+            setText(document.querySelector("#subtitulo-factura"), "No hay registros disponibles para mostrar.");
+            const tbody = document.querySelector("#tarjeta-productos tbody");
+            if (tbody) tbody.innerHTML = '<tr><td colspan="6">No hay productos registrados.</td></tr>';
+            return;
+        }
         const sale = repositories.sales.get(invoiceId);
-        if (!sale) return showError(new Error("No se encontró la factura solicitada."));
+        if (!sale) {
+            setText(document.querySelector("#titulo-factura"), "Factura no encontrada");
+            setText(document.querySelector("#subtitulo-factura"), "No hay registros disponibles para mostrar.");
+            const tbody = document.querySelector("#tarjeta-productos tbody");
+            if (tbody) tbody.innerHTML = '<tr><td colspan="6">No hay productos registrados.</td></tr>';
+            return;
+        }
         const client = repositories.clients.get(sale.customerId);
         if (!client) return showError(new Error("No se encontró el cliente asociado a la factura."));
         const sums = totals(sale);
@@ -446,11 +482,14 @@
                 fields[0].setCustomValidity("");
                 return;
             }
-            try {
-                repositories.clients.save(client);
-                window.alert("Cliente guardado correctamente.");
-                location.href = "clientes.html";
-            } catch (error) { showError(error); }
+            Promise.resolve(persistThroughMicroservice("clients", client, "POST"))
+                .then(function (result) {
+                    if (result && result.id) client.id = result.id;
+                    repositories.clients.save(client);
+                    window.alert("Cliente guardado correctamente.");
+                    location.href = "clientes.html";
+                })
+                .catch(showError);
         });
     }
 
@@ -715,8 +754,13 @@
                     dueDate: paymentOption.value === "Crédito" ? creditDateInput.value : null,
                     lines: lines.map(function (line) { return Object.assign({}, line); })
                 };
-                repositories.sales.save(sale);
-                location.href = "facturas.html?factura=" + encodeURIComponent(sale.id);
+                Promise.resolve(persistThroughMicroservice("sales", sale, "POST"))
+                    .then(function (result) {
+                        if (result && result.id) sale.id = result.id;
+                        repositories.sales.save(sale);
+                        location.href = "facturas.html?factura=" + encodeURIComponent(sale.id);
+                    })
+                    .catch(showError);
             } catch (error) { showError(error); }
         });
         renderSaleLines();
@@ -787,8 +831,30 @@
         document.querySelectorAll("#boton-imprimir, #imprimir-factura").forEach(function (button) { button.addEventListener("click", function () { window.print(); }); });
     }
 
-    function initialize() {
+    function unwrapApiCollection(response) {
+        if (Array.isArray(response)) return response;
+        if (response && Array.isArray(response.data)) return response.data;
+        if (response && Array.isArray(response.content)) return response.content;
+        return [];
+    }
+
+    async function loadBackendCollections() {
+        const config = window.ScreenVentasConfig || {};
+        if (!config.apiBaseUrl) return;
+
+        for (const resource of ["clients", "items", "sales"]) {
+            try {
+                const response = await persistThroughMicroservice(resource, null, "GET");
+                if (response != null) writeCollection(resource, unwrapApiCollection(response));
+            } catch (error) {
+                console.warn("No se pudieron cargar " + resource + " desde el backend.", error);
+            }
+        }
+    }
+
+    async function initialize() {
         try {
+            await loadBackendCollections();
             Object.keys(repositories).forEach(function (key) { repositories[key].list(); });
             renderClients();
             renderSales();
@@ -807,6 +873,34 @@
         items: repositories.items,
         sales: repositories.sales,
         formatMoney: formatMoney
+    };
+
+    window.ScreenVentasConfig = Object.assign({
+        apiBaseUrl: "",
+        endpoints: {
+            clients: "/api/clients",
+            items: "/api/items",
+            sales: "/api/sales"
+        },
+        headers: {}
+    }, window.ScreenVentasConfig || {});
+
+    window.MiCajaAPI = {
+        setBaseUrl: function (baseUrl) { window.ScreenVentasConfig.apiBaseUrl = String(baseUrl || "").replace(/\/$/, ""); },
+        setHeaders: function (headers) { window.ScreenVentasConfig.headers = headers || {}; },
+        setEndpoints: function (endpoints) { window.ScreenVentasConfig.endpoints = Object.assign(window.ScreenVentasConfig.endpoints, endpoints || {}); },
+        list: function (resource) {
+            return persistThroughMicroservice(resource, null, "GET");
+        },
+        createClient: function (client) {
+            return persistThroughMicroservice("clients", client, "POST");
+        },
+        updateClient: function (id, changes) {
+            return persistThroughMicroservice("clients", changes, "PATCH", id);
+        },
+        createSale: function (sale) {
+            return persistThroughMicroservice("sales", sale, "POST");
+        }
     };
 
     // Punto de integración para reemplazar las búsquedas locales por endpoints del backend.

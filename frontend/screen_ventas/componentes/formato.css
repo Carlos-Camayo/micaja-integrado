@@ -2103,6 +2103,31 @@ aside#menu-lateral {
         }
     }
 }
+.estado-vacio {
+    width: 100%;
+    min-height: 150px;
+    padding: 32px 20px;
+    border: 1px dashed var(--azul-hielo);
+    border-radius: 10px;
+    background: var(--fondo-tarjeta);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    strong {
+        color: var(--azul-nocturno);
+        font-size: 15px;
+    }
+
+    p {
+        color: var(--azul-pizarra);
+        font-size: 13px;
+    }
+}
+
 #lista-clientes {
     display: flex;
     flex-direction: column;
@@ -2392,8 +2417,9 @@ color: var(--verde-menta);
             grid-template-columns: 1fr;
         }
         #formulario-cliente > footer:last-child {
-            flex-direction: column;
-            align-items: flex-end;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
             gap: 12px;
         }
     }
