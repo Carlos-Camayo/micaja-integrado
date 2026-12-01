@@ -13,8 +13,8 @@
    
     
     <header id="barra-superior">
-        <div>
-            <div>
+        <div class="contenedor">
+            <div class="contenedor">
                 <span>Ventas / Factura emitida</span>
                 <h1 id="titulo-factura">Factura FV-001248</h1>
             </div>
@@ -22,41 +22,41 @@
     </header>
     
     <main id="contenedor-principal">
-        <div>
+        <nav aria-label="Navegación de regreso">
             <button type="button">
                 <svg width="16" height="16" viewBox="0 0 25 24" fill="none" aria-hidden="true"><path d="M15.2335 5.21967C15.5263 5.51256 15.5263 5.98744 15.2335 6.28033L9.51379 12L15.2335 17.7197C15.5263 18.0126 15.5263 18.4874 15.2335 18.7803C14.9406 19.0732 14.4657 19.0732 14.1728 18.7803L7.92279 12.5303C7.6299 12.2374 7.6299 11.7626 7.92279 11.4697L14.1728 5.21967C14.4657 4.92678 14.9406 4.92678 15.2335 5.21967Z" fill="currentColor"/></svg>
                 Volver a ventas
             </button>
-        </div>
+        </nav>
         
-        <div id="encabezado-pagina">
-            <div>
+        <header id="encabezado-pagina">
+            <div class="contenedor">
                 <h2 id="subtitulo-factura">Venta realizada / Factura FV-001248</h2>
                 <p>Histórico de transacción realizada para el tercero.</p>
             </div>
-        </div>
-        <div id="distribucion-factura">
-            <div id="datos-factura">
+        </header>
+        <div class="contenedor" id="distribucion-factura">
+            <div class="contenedor" id="datos-factura">
                 
                 <section id="tarjeta-cliente">
-                    <div>
+                    <header>
                         <h3>Datos del cliente</h3>
                         <p>Información del tercero asociado</p>
-                    </div>
-                    <div>
-                        <div>
+                    </header>
+                    <div class="contenedor">
+                        <div class="contenedor">
                             <label>NIT / CÉDULA</label>
                             <p id="identificacion-cliente">901.458.782-1</p>
                         </div>
-                        <div>
+                        <div class="contenedor">
                             <label>NOMBRE</label>
                             <p id="nombre-cliente">Soluciones Andinas S.A.S.</p>
                         </div>
-                        <div id="datos-contacto-cliente">
+                        <div class="contenedor" id="datos-contacto-cliente">
                             <label>CORREO ELECTRÓNICO</label>
                             <p>facturacion@solucionesandinas.co</p>
                         </div>
-                        <div id="direccion-cliente">
+                        <div class="contenedor" id="direccion-cliente">
                             <label>DIRECCIÓN</label>
                             <p>Calle 93 # 14-26, Bogotá D.C.</p>
                         </div>
@@ -64,31 +64,31 @@
                 </section>
                 
                 <section id="tarjeta-documento">
-                    <div>
+                    <header>
                         <h3>Información del documento</h3>
                         <p>Datos generales de la venta</p>
-                    </div>
-                    <div>
-                        <div>
-                            <div>
+                    </header>
+                    <div class="contenedor">
+                        <div class="contenedor">
+                            <div class="contenedor">
                                 <label>FECHA DE EMISIÓN</label>
-                                <div>
+                                <div class="contenedor">
                                     <p id="fecha-factura">18/06/2025</p>
                                     
                                 </div>
                             </div>
-                            <div>
+                            <div class="contenedor">
                                 <label>FORMA DE PAGO</label>
                                 <p id="forma-pago">Contado</p>
                             </div>
-                            <div id="fecha-limite-factura" hidden>
+                            <div class="contenedor" id="fecha-limite-factura" hidden>
                                 <label>FECHA LÍMITE DEL CRÉDITO</label>
                                 <p id="valor-fecha-limite">-</p>
                             </div>
                         </div>
-                        <div>
+                        <div class="contenedor">
                             <label>ESTADO</label>
-                            <div>
+                            <div class="contenedor">
                                 <span id="estado-pago">Contado</span>
                                 <span>PROCESADO / CONTABILIZADO</span>
                             </div>
@@ -97,13 +97,13 @@
                 </section>
             </div>
             
-            <div id="contenido-factura">
+            <div class="contenedor" id="contenido-factura">
                 
                 <section id="tarjeta-productos">
-                    <div>
+                    <header>
                         <h3>Productos / servicios</h3>
-                    </div>
-                    <div>
+                    </header>
+                    <div class="contenedor">
                         <table>
                             <thead>
                                 <tr>
@@ -135,33 +135,33 @@
                             </tbody>
                         </table>
                     </div>
-                    <div>
+                    <div class="contenedor">
                         <span>Los valores están expresados en pesos colombianos (COP)</span>
                     </div>
                 </section>
                
                 <section id="tarjeta-resumen">
-                    <div>
+                    <header>
                         <h3>Resumen de la Venta</h3>
-                    </div>
-                    <div>
-                        <div>
+                    </header>
+                    <div class="contenedor">
+                        <div class="contenedor">
                             <i class="fa-solid fa-circle-info"></i>
-                            <div>
+                            <div class="contenedor">
                                 <strong>Documento contabilizado</strong>
                                 <p>Esta venta ya ha sido generada y no se puede editar.</p>
                             </div>
                         </div>
-                        <div>
-                            <div id="fila-subtotal">
+                        <div class="contenedor">
+                            <div class="contenedor" id="fila-subtotal">
                                 <span>Subtotal (IVA incluido)</span>
                                 <span>$ 1.582.700</span>
                             </div>
-                            <div id="fila-iva">
+                            <div class="contenedor" id="fila-iva">
                                 <span>IVA aplicado (19%)</span>
                                 <span>$ 252.700</span>
                             </div>
-                            <div>
+                            <div class="contenedor">
                                 <span>TOTAL PAGADO</span>
                                 <span id="total-factura">$ 1.582.700</span>
                             </div>
@@ -169,7 +169,7 @@
                     </div>
                 </section>
                 
-                <div>
+                <div class="contenedor">
                     <a href="ventas.html">Regresar</a>
                    
                 </div>
@@ -177,6 +177,7 @@
         </div>
     </main>
     <script src="datos.js"></script>
+    <script src="componentes/menu.js"></script>
     <script src="navegacion.js"></script>
 </body>
 </html>
