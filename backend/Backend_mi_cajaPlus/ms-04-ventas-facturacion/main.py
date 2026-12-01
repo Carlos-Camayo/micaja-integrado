@@ -1,7 +1,11 @@
+
+
+from common.db import obtener_conexion
+from common.cliente_agw import exigir_sesion_agw
 from flask import Flask, request, jsonify
 from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
 from mysql.connector import Error as MySQLError
-from common.db import get_db_connection
+from common.db import obtener_conexion
 from common.cliente_agw import exigir_sesion_agw
 from common.id_generador import generar_consecutivo_9_chars
 
@@ -120,7 +124,7 @@ def liquidar_carrito(cursor, data: dict) -> dict:
 @exigir_sesion_agw("ventas", requerir_nit=False)
 def calcular_totales(sesion_agw: dict):
     data = request.get_json(silent=True) or {}
-    conn = get_db_connection()
+    conn = obtener_conexion()
     cursor = conn.cursor(dictionary=True)
     try:
         resultado = liquidar_carrito(cursor, data)
@@ -153,7 +157,7 @@ def registrar_venta(sesion_agw: dict):
     if not fecha_venc:
         return jsonify({"ok": False, "error": "El campo 'fecha_vencimiento' (YYYY-MM-DD) es obligatorio."}), 400
 
-    conn = get_db_connection()
+    conn = obtener_conexion()
     cursor = conn.cursor(dictionary=True)
 
     try:
@@ -251,7 +255,7 @@ def listar_ventas(sesion_agw: dict):
     limite = max(1, min(100, int(request.args.get("limite", 20))))
     offset = (pagina - 1) * limite
 
-    conn = get_db_connection()
+    conn = obtener_conexion()
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute("""
@@ -263,11 +267,11 @@ def listar_ventas(sesion_agw: dict):
             INNER JOIN clientes c ON v.id_cliente = c.numero_identificacion
             INNER JOIN usuarios u ON v.id_vendedor = u.id_usuario
             WHERE v.nit_empresa = %s
-              AND v.fecha BETWEEN %s AND %s
-              AND (%s IS NULL OR v.id_cliente = %s)
-              AND (%s IS NULL OR v.id_vendedor = %s)
-              AND (%s IS NULL OR v.forma_pago = %s)
-              AND (%s IS NULL OR v.medio_pago = %s)
+            AND v.fecha BETWEEN %s AND %s
+            AND (%s IS NULL OR v.id_cliente = %s)
+            AND (%s IS NULL OR v.id_vendedor = %s)
+            AND (%s IS NULL OR v.forma_pago = %s)
+            AND (%s IS NULL OR v.medio_pago = %s)
             ORDER BY v.marca_tiempo DESC
             LIMIT %s OFFSET %s
         """, (
@@ -302,7 +306,7 @@ def listar_ventas(sesion_agw: dict):
 @app.route("/api/v1/ventas/cartera-vencimientos", methods=["GET"])
 @exigir_sesion_agw("ventas", requerir_nit=True)
 def obtener_cartera_vencimientos(sesion_agw: dict):
-    conn = get_db_connection()
+    conn = obtener_conexion()
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute("""
@@ -350,7 +354,7 @@ def crear_nota_contable(sesion_agw: dict, id_venta: str):
     except (InvalidOperation, ValueError) as err:
         return jsonify({"ok": False, "error": str(err)}), 400
 
-    conn = get_db_connection()
+    conn = obtener_conexion()
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute(
@@ -400,7 +404,7 @@ def crear_nota_contable(sesion_agw: dict, id_venta: str):
 @app.route("/api/v1/ventas/<id_venta>/notas-contables", methods=["GET"])
 @exigir_sesion_agw("ventas", requerir_nit=False)
 def listar_notas_por_venta(sesion_agw: dict, id_venta: str):
-    conn = get_db_connection()
+    conn = obtener_conexion()
     cursor = conn.cursor(dictionary=True)
     try:
         cursor.execute("""
@@ -426,7 +430,7 @@ def listar_notas_por_venta(sesion_agw: dict, id_venta: str):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5002, debug=True)
+    app.run(host="0.0.0.0", port=8004, debug=True)
 
 
 
